@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swiggy Product Case Study | Order And Track Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-mark">S</span>
+          <div>
+            <p class="eyebrow">Swiggy Case Study</p>
+            <h1>Order And Track</h1>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/dashboard/overview" class="nav-item active" data-route="overview">Overview</a>
+          <a href="/dashboard/place-order" class="nav-item" data-route="place-order">Place Order</a>
+          <a href="/dashboard/track-order" class="nav-item" data-route="track-order">Track Order</a>
+          <a href="/dashboard/order-history" class="nav-item" data-route="order-history">Order History</a>
+          <a href="/dashboard/metrics" class="nav-item" data-route="metrics">Metrics</a>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="card-label">Project Summary</p>
+          <p class="sidebar-copy">Food Delivery App - Order Tracking Improvement</p>
+          <ul class="sidebar-list">
+              <li>Mapped user journey gaps after checkout</li>
+              <li>Proposed real-time tracking and contextual notifications</li>
+              <li>Built a working order-to-track dashboard with simulation APIs</li>
+            </ul>
+          </div>
+
+        <div class="sidebar-card accent-card">
+          <p class="card-label">Core Outcome</p>
+          <p class="impact-value">Transparent journey</p>
+          <p class="sidebar-copy">
+            Users can now place an order and immediately move into a clearer
+            live tracking experience.
+          </p>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar" id="overview" data-page="overview">
+          <div>
+            <p class="eyebrow">Product Intern Case Study - Swiggy</p>
+            <h2>From placing an order to tracking it live</h2>
+            <p class="lead">
+              This dashboard now supports the full customer loop: choose an
+              item, place the order, and track progress through real-time
+              updates, delivery partner context, smart alerts, and behavior-aware
+              tracking views designed to reduce uncertainty.
+            </p>
+          </div>
+
+          <div class="topbar-actions">
+            <a class="button secondary route-link" href="/dashboard/place-order" data-route="place-order">Start Order</a>
+            <a class="button primary route-link" href="/dashboard/track-order" data-route="track-order">Go To Tracking</a>
+          </div>
+        </header>
+
+        <section class="kpi-strip">
+          <article class="kpi-card">
+            <p class="kpi-label">Research</p>
+            <p class="kpi-value">Journey Gaps</p>
+            <p class="kpi-copy">Users feel most anxious when the app goes quiet after checkout.</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">Flow</p>
+            <p class="kpi-value">Socket-Style Live</p>
+            <p class="kpi-copy">Server-sent updates simulate a Socket.IO-style tracking stream.</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">UX Goal</p>
+            <p class="kpi-value">Reduce Anxiety</p>
+            <p class="kpi-copy">Confidence, ETA, and alert logic make the wait feel predictable.</p>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <section class="workspace-card live-dashboard" id="place-order" data-page="place-order">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Place Order</p>
+                <h3>Start the customer journey</h3>
+              </div>
+              <span class="status-pill neutral-pill" id="order-state-label">Ready to order</span>
+            </div>
+
+            <div class="order-layout">
+              <div class="order-main">
+                <div class="menu-grid" id="menu-grid"></div>
+              </div>
+
+              <aside class="order-side">
+                <form class="panel-card order-form" id="order-form">
+                  <div class="section-head compact">
+                    <p class="card-label">Checkout</p>
+                    <p class="meta-text">Simple demo flow</p>
+                  </div>
+
+                  <p class="form-helper">
+                    Choose a menu item or enter your own custom order details below.
+                  </p>
+
+                  <label class="form-label" for="customer-name">Name</label>
+                  <input class="text-input" id="customer-name" name="customerName" placeholder="Enter your name" value="Aarav" />
+
+                  <label class="form-label" for="delivery-address">Delivery address</label>
+                  <textarea class="text-input text-area" id="delivery-address" name="deliveryAddress" placeholder="Enter address">221B Maple Residency, Shanghai Road</textarea>
+
+                  <label class="form-label" for="selected-item">Selected item</label>
+                  <input class="text-input" id="selected-item" name="selectedItem" readonly value="Choose an item from the menu" />
+
+                  <div class="divider-row">
+                    <span></span>
+                    <p>Or create your own order</p>
+                    <span></span>
+                  </div>
+
+                  <label class="form-label" for="custom-item-name">Custom item name</label>
+                  <input class="text-input" id="custom-item-name" name="customItemName" placeholder="Example: Peri Peri Momos" />
+
+                  <label class="form-label" for="custom-restaurant-name">Custom restaurant name</label>
+                  <input class="text-input" id="custom-restaurant-name" name="customRestaurantName" placeholder="Example: Momos Point" />
+
+                  <button class="button primary full-width" id="place-order-button" type="submit">
+                    Place And Track Order
+                  </button>
+
+                  <p class="form-feedback" id="form-feedback">Select a menu item or enter your own order details.</p>
+                </form>
+
+                <article class="panel-card">
+                  <p class="card-label">Why this matters</p>
+                  <p class="notification-copy">
+                    The project now demonstrates the full experience instead of
+                    starting halfway through. It maps cleanly to APIs like
+                    /create-order, /track-order, /update-status, and
+                    /notifications.
+                  </p>
+                </article>
+              </aside>
+            </div>
+          </section>
+
+          <aside class="workspace-stack">
+            <article class="workspace-card">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Research Insight</p>
+                  <h3>Why users need better tracking</h3>
+                </div>
+              </div>
+              <ul class="bullet-list">
+                <li>Tracking uncertainty starts right after order placement.</li>
+                <li>Users need reassurance during inactive wait periods.</li>
+                <li>Transparency matters more than more notifications.</li>
+              </ul>
+            </article>
+
+            <article class="workspace-card accent-gradient">
+              <p class="card-label">Product Thinking</p>
+              <h3>Ordering and tracking should feel like one journey.</h3>
+              <p class="accent-copy">
+                A strong delivery product does not treat checkout and tracking
+                as separate moments. Trust begins as soon as the order is
+                placed.
+              </p>
+            </article>
+          </aside>
+        </section>
+
+        <section class="workspace-card live-dashboard" id="track-order" data-page="track-order">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Live Tracking</p>
+              <h3>Customer Order Dashboard</h3>
+            </div>
+            <span class="status-pill" id="live-label">Waiting for order</span>
+          </div>
+
+          <div class="empty-state" id="tracking-empty">
+            <h4>No active order yet</h4>
+            <p class="lead small-lead">
+              Place an order first to start the real-time tracking flow.
+            </p>
+            <a class="button primary route-link" href="/dashboard/place-order" data-route="place-order">Place Your Order</a>
+          </div>
+
+          <div id="tracking-content" class="hidden">
+            <div class="summary-banner">
+              <div>
+                <p class="mini-label">Current order</p>
+                <h4 id="item-name">Chicken Rice Bowl</h4>
+              </div>
+              <span class="eta-pill" id="eta-pill">ETA 21 mins</span>
+            </div>
+
+            <div class="summary-grid">
+              <article class="info-card">
+                <p class="mini-label">Order ID</p>
+                <p class="info-value" id="order-id">FD-28491</p>
+              </article>
+              <article class="info-card">
+                <p class="mini-label">Restaurant</p>
+                <p class="info-value" id="restaurant-name">Wok & Bowl Kitchen</p>
+              </article>
+              <article class="info-card">
+                <p class="mini-label">Rider</p>
+                <p class="info-value" id="rider-name">Maya S. - 4.9</p>
+              </article>
+              <article class="info-card">
+                <p class="mini-label">Dynamic ETA</p>
+                <p class="info-value" id="dynamic-eta">21 mins</p>
+              </article>
+            </div>
+
+            <div class="insight-grid">
+              <article class="info-card">
+                <p class="mini-label">Distance</p>
+                <p class="info-value" id="distance-metric">3.8 km away</p>
+              </article>
+              <article class="info-card">
+                <p class="mini-label">Confidence</p>
+                <p class="info-value" id="confidence-score">82%</p>
+              </article>
+              <article class="info-card">
+                <p class="mini-label">Anxiety Score</p>
+                <p class="info-value" id="anxiety-score">42/100</p>
+              </article>
+              <article class="info-card">
+                <p class="mini-label">Support ETA</p>
+                <p class="info-value" id="support-eta">Under 2 min</p>
+              </article>
+            </div>
+
+            <div class="tracking-layout">
+              <div class="tracking-main">
+                <article class="panel-card emphasis-card">
+                  <div class="section-head compact">
+                    <p class="card-label">What's Happening Now</p>
+                    <p class="meta-text">Last refreshed <span id="last-updated">just now</span></p>
+                  </div>
+                  <p class="status-message" id="status-message">
+                    Your order has been confirmed and sent to the restaurant.
+                  </p>
+                </article>
+
+                <article class="panel-card route-card">
+                  <div class="section-head compact">
+                    <p class="card-label">Live Route</p>
+                    <span class="map-distance" id="distance-away">3.8 km away</span>
+                  </div>
+                  <div class="map-toolbar">
+                    <span id="traffic-state">Normal traffic</span>
+                    <span id="map-mode">Frequent viewer: live map expanded</span>
+                  </div>
+                  <div class="map-stage">
+                    <span>Restaurant</span>
+                    <span>Customer</span>
+                  </div>
+                  <div class="map-track">
+                    <div class="map-grid"></div>
+                    <div class="map-path"></div>
+                    <div class="map-rider" id="map-rider"></div>
+                    <div class="map-stop map-stop-start"></div>
+                    <div class="map-stop map-stop-end"></div>
+                  </div>
+                </article>
+
+                <article class="panel-card">
+                  <div class="section-head compact">
+                    <p class="card-label">Delivery Progress</p>
+                    <p class="meta-text">Real-time status model</p>
+                  </div>
+                  <div class="timeline-track">
+                    <div class="timeline-progress" id="timeline-progress"></div>
+                  </div>
+                  <div class="timeline-steps">
+                    <div class="step active">Order placed</div>
+                    <div class="step">Preparing</div>
+                    <div class="step">Out for delivery</div>
+                    <div class="step">Delivered</div>
+                  </div>
+                </article>
+              </div>
+
+              <aside class="tracking-side">
+                <article class="panel-card">
+                  <div class="section-head compact">
+                    <p class="card-label">Notification Logic</p>
+                    <div class="button-stack">
+                      <button class="ghost-button" id="refresh-button" type="button">
+                        Refresh
+                      </button>
+                      <button class="ghost-button secondary-action" id="reconnect-button" type="button">
+                        Reconnect
+                      </button>
+                    </div>
+                  </div>
+                  <p class="notification-copy" id="notification-message">
+                    We will only interrupt you when the order status changes
+                    meaningfully or your rider is close.
+                  </p>
+                </article>
+
+                <article class="panel-card">
+                  <div class="section-head compact">
+                    <p class="card-label">Simulation Lab</p>
+                    <p class="meta-text">Test scenarios</p>
+                  </div>
+                  <div class="button-stack">
+                    <button class="ghost-button" data-sim-mode="normal" type="button">Normal</button>
+                    <button class="ghost-button" data-sim-mode="delay" type="button">Fake Delay</button>
+                    <button class="ghost-button" data-sim-mode="nearby" type="button">Rider Near</button>
+                  </div>
+                </article>
+
+                <article class="panel-card">
+                  <div class="section-head compact">
+                    <p class="card-label">Delivery Partner</p>
+                    <p class="meta-text" id="vehicle-detail">Electric scooter</p>
+                  </div>
+                  <p class="notification-copy" id="rider-contact">Maya S. - +91 98765 43210</p>
+                </article>
+
+                <article class="panel-card">
+                  <div class="section-head compact">
+                    <p class="card-label">Recent Updates</p>
+                    <span class="feed-count" id="feed-count">0 events</span>
+                  </div>
+                  <ul class="update-feed" id="update-feed"></ul>
+                </article>
+
+                <article class="panel-card">
+                  <div class="section-head compact">
+                    <p class="card-label">Smart Notifications</p>
+                    <span class="feed-count" id="notification-count">0 alerts</span>
+                  </div>
+                  <ul class="update-feed" id="notification-feed"></ul>
+                </article>
+
+                <article class="panel-card">
+                  <div class="section-head compact">
+                    <p class="card-label">While You Wait</p>
+                    <p class="meta-text">Optional engagement</p>
+                  </div>
+                  <div class="chip-row" id="chip-row"></div>
+                </article>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="workspace-card" id="order-history" data-page="order-history">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Order History</p>
+              <h3>Past deliveries</h3>
+            </div>
+            <span class="status-pill neutral-pill" id="history-count">0 orders</span>
+          </div>
+          <div class="history-list" id="history-list">
+            <p class="notification-copy">Delivered orders will appear here after the simulation completes.</p>
+          </div>
+        </section>
+
+        <section class="metrics-grid" id="metrics" data-page="metrics">
+          <article class="workspace-card">
+            <p class="eyebrow">Analytics</p>
+            <h3 id="avg-delivery-time">Projected 23 mins</h3>
+            <ul class="bullet-list">
+              <li>Avg delivery time</li>
+              <li>Dynamic ETA accuracy</li>
+              <li>Delay recovery visibility</li>
+            </ul>
+          </article>
+
+          <article class="workspace-card">
+            <p class="eyebrow">Engagement</p>
+            <h3 id="engagement-rate">41%</h3>
+            <ul class="bullet-list">
+              <li>Live map opens</li>
+              <li>Repeated refreshes</li>
+              <li>Tracking page revisits</li>
+            </ul>
+          </article>
+
+          <article class="workspace-card">
+            <p class="eyebrow">Drop-off</p>
+            <h3 id="drop-off-rate">12%</h3>
+            <ul class="bullet-list">
+              <li>Notification opt-outs</li>
+              <li>Support contacts</li>
+              <li>Inactive tracking sessions</li>
+            </ul>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

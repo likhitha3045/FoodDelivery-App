@@ -1,0 +1,16 @@
+{
+  "name": "food-delivery-tracking-app",
+  "version": "1.0.0",
+  "description": "Recruiter-friendly full-stack food delivery tracking app with React, Express, Socket.IO, and payment flow.",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "frontend": "npm run dev --prefix frontend",
+    "backend": "npm run dev --prefix backend",
+    "start": "npm run backend",
+    "test": "npm test --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
